@@ -1,5 +1,6 @@
 // https://leetcode.com/problems/validate-binary-search-tree/description/
 // 98 (Medium) Validate bst
+// In this aproach we are checking range based checking
 
 #include <bits/stdc++.h>
 using namespace std;
