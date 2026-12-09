@@ -18,44 +18,35 @@ struct TreeNode
 class Solution
 {
 public:
-    bool validationStatus = true;
-    long long prev = LLONG_MIN;
-
-    void inorder(TreeNode *root)
+    bool checkValidation(TreeNode *root, pair<long, long> range)
     {
-        if (root == nullptr || !validationStatus)
+        if (root == nullptr)
         {
-            return;
+            return true;
+        }
+        if (root->val < range.first || root->val > range.second)
+        {
+            return false;
         }
 
-        inorder(root->left);
+        long rootval = root->val;
+        pair<long, long> leftRange;
+        leftRange.first = range.first;
+        leftRange.second = rootval - 1;
+        pair<long, long> rightRange;
+        rightRange.first = rootval + 1;
+        rightRange.second = range.second;
 
-        if (!validationStatus)
-        {
-            return;
-        }
+        bool isleft = checkValidation(root->left, leftRange);
+        bool isright = checkValidation(root->right, rightRange);
 
-        if (prev < root->val)
-        {
-            prev = root->val;
-        }
-        else
-        {
-            validationStatus = false;
-            return;
-        }
-
-        inorder(root->right);
+        return isright && isleft;
     }
-
     bool isValidBST(TreeNode *root)
     {
-        validationStatus = true;
-        prev = LLONG_MIN;
+        pair<long, long> range = {LONG_MIN, LONG_MAX};
 
-        inorder(root);
-
-        return validationStatus;
+        return checkValidation(root, range);
     }
 };
 int main()
