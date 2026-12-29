@@ -17,42 +17,37 @@ class Solution
 public:
     TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q)
     {
-        TreeNode *lefty = root;
-        TreeNode *righty = root;
-
+        TreeNode *trackp = root;
+        TreeNode *trackq = root;
         TreeNode *ans = root;
 
-        while (lefty == righty)
+        while (trackp == trackq)
         {
-            TreeNode *aux = lefty;
-            if (p->val == aux->val)
+            ans = trackp;
+            if (p->val == trackp->val)
             {
-                lefty = lefty;
+                trackp = trackp;
             }
-            else if (p->val < aux->val)
+            else if (p->val > trackp->val)
             {
-                lefty = lefty->left;
-            }
-            else
-            {
-                lefty = lefty->right;
-            }
-            if (q->val == aux->val)
-            {
-                righty = righty;
-            }
-            else if (q->val < aux->val)
-            {
-                righty = righty->left;
+                trackp = trackp->right;
             }
             else
             {
-                righty = righty->right;
+                trackp = trackp->left;
             }
 
-            if (righty != lefty)
+            if (q->val == trackq->val)
             {
-                ans = aux;
+                trackq = trackq;
+            }
+            else if (q->val > trackq->val)
+            {
+                trackq = trackq->right;
+            }
+            else
+            {
+                trackq = trackq->left;
             }
         }
 

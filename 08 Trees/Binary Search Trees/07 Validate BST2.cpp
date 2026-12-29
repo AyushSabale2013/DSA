@@ -24,29 +24,26 @@ public:
         {
             return true;
         }
-        if (root->val < range.first || root->val > range.second)
+
+        if (root->val > range.first && root->val < range.second)
         {
-            return false;
+            pair<long long, long long> right_range = range;
+            right_range.first = root->val;
+            bool rightV = checkValidation(root->right, right_range);
+            pair<long long, long long> left_range = range;
+            left_range.second = root->val;
+            bool leftV = checkValidation(root->left, left_range);
+
+            return rightV && leftV;
         }
-
-        long rootval = root->val;
-        pair<long, long> leftRange;
-        leftRange.first = range.first;
-        leftRange.second = rootval - 1;
-        pair<long, long> rightRange;
-        rightRange.first = rootval + 1;
-        rightRange.second = range.second;
-
-        bool isleft = checkValidation(root->left, leftRange);
-        bool isright = checkValidation(root->right, rightRange);
-
-        return isright && isleft;
+        return false;
     }
     bool isValidBST(TreeNode *root)
     {
-        pair<long, long> range = {LONG_MIN, LONG_MAX};
+        pair<long long, long long> range = {LONG_LONG_MIN, LONG_LONG_MAX};
+        bool ans = checkValidation(root, range);
 
-        return checkValidation(root, range);
+        return ans;
     }
 };
 int main()

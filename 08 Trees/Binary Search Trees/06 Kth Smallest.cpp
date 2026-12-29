@@ -19,35 +19,23 @@ class Solution
 public:
     int counter = 0;
     int result = 0;
-
-    void inorder(TreeNode* root, int k)
+    void inorder(TreeNode *root, int k)
     {
         if (root == nullptr || counter >= k)
+        {
             return;
-
+        }
         inorder(root->left, k);
-
-        if (counter >= k)
-            return;
-
         counter++;
-
         if (counter == k)
         {
             result = root->val;
-            return;
         }
-
         inorder(root->right, k);
     }
-
-    int kthSmallest(TreeNode* root, int k)
+    int kthSmallest(TreeNode *root, int k)
     {
-        counter = 0;
-        result = 0;
-
         inorder(root, k);
-
         return result;
     }
 };
