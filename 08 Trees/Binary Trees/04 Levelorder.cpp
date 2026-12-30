@@ -20,40 +20,32 @@ public:
     vector<vector<int>> levelOrder(TreeNode *root)
     {
         vector<vector<int>> ans;
-        if (root == nullptr)
+        if (!root)
         {
             return ans;
         }
-
         queue<TreeNode *> q;
         q.push(root);
-
         while (!q.empty())
         {
-            vector<TreeNode *> currLevel;
-            while (!q.empty())
+            vector<int> temp;
+            int s = q.size();
+            for (int i = 0; i < s; i++)
             {
-                currLevel.push_back(q.front());
+                TreeNode *curr = q.front();
                 q.pop();
-            }
-            for (int i = 0; i < currLevel.size(); i++)
-            {
-                TreeNode *curr = currLevel[i];
-                if (curr->left)
+                temp.push_back(curr->val);
+                if (curr->left != nullptr)
                 {
                     q.push(curr->left);
                 }
-                if (curr->right)
+                if (curr->right != nullptr)
                 {
                     q.push(curr->right);
                 }
             }
-            vector<int> subans(currLevel.size());
-            for (int i = 0; i < currLevel.size(); i++)
-            {
-                subans[i] = currLevel[i]->val;
-            }
-            ans.push_back(subans);
+
+            ans.push_back(temp);
         }
 
         return ans;

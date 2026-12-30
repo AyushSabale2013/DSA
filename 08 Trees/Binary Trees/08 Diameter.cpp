@@ -17,32 +17,27 @@ struct TreeNode
 class Solution
 {
 public:
-    pair<int, int> PreOrder(TreeNode *root)
+    int ans = 0;
+    int PreOrder(TreeNode *root)
     {
-        // first = diameter, second = height
-
-        pair<int, int> ans = {0, 0};
-
-        if (root == nullptr)
+        if (!root)
         {
-            return ans;
+            return 0;
         }
 
-        pair<int, int> leftH = PreOrder(root->left);
-        pair<int, int> rightH = PreOrder(root->right);
+        int lh = PreOrder(root->left);
+        int rh = PreOrder(root->right);
 
-        ans.first = max({leftH.first,
-                         rightH.first,
-                         leftH.second + rightH.second});
+        ans = max(ans, lh + rh);
 
-        ans.second = 1 + max(leftH.second, rightH.second);
-
-        return ans;
+        return max(lh, rh) + 1;
     }
 
     int diameterOfBinaryTree(TreeNode *root)
     {
-        return PreOrder(root).first;
+        int h = PreOrder(root);
+
+        return ans;
     }
 };
 
@@ -51,3 +46,10 @@ int main()
 
     return 0;
 }
+
+
+
+
+/*
+lets compare lh+rh for each node and return max hight sum which will be diameter
+*/
